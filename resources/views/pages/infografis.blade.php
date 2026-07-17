@@ -24,10 +24,15 @@
         
         <div class="mb-12 text-center">
             <span class="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary font-bold text-sm tracking-wider uppercase mb-4">
-                Berdasarkan Data Monografi 2020
+                Update Data Terbaru
             </span>
             <h2 class="text-3xl font-bold text-gray-900 mb-4">Statistik Kependudukan</h2>
-            <p class="text-gray-500 max-w-2xl mx-auto">Total Penduduk Desa Bora adalah <strong>2.385 Jiwa</strong> yang terbagi ke dalam 684 Kepala Keluarga.</p>
+            @php
+                $laki = isset($stats['laki_laki']) ? $stats['laki_laki']->value : 1229;
+                $perempuan = isset($stats['perempuan']) ? $stats['perempuan']->value : 1156;
+                $totalPenduduk = $laki + $perempuan;
+            @endphp
+            <p class="text-gray-500 max-w-2xl mx-auto">Total Penduduk Desa Bora adalah <strong>{{ number_format($totalPenduduk, 0, ',', '.') }} Jiwa</strong>.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -41,11 +46,11 @@
                 <div class="mt-6 text-center">
                     <div class="flex justify-between items-center px-4 py-2 bg-blue-50 text-blue-700 rounded-lg mb-2">
                         <span class="font-medium">Laki-laki</span>
-                        <span class="font-bold">1.229 Jiwa</span>
+                        <span class="font-bold">{{ number_format($laki, 0, ',', '.') }} Jiwa</span>
                     </div>
                     <div class="flex justify-between items-center px-4 py-2 bg-pink-50 text-pink-700 rounded-lg">
                         <span class="font-medium">Perempuan</span>
-                        <span class="font-bold">1.156 Jiwa</span>
+                        <span class="font-bold">{{ number_format($perempuan, 0, ',', '.') }} Jiwa</span>
                     </div>
                 </div>
             </div>
@@ -56,7 +61,6 @@
                 <div class="relative h-64 md:h-80 w-full">
                     <canvas id="pendidikanChart"></canvas>
                 </div>
-                <p class="text-xs text-gray-400 mt-4 text-center">*Berdasarkan sampel 2.085 orang yang telah menyelesaikan jenjang pendidikan.</p>
             </div>
 
             <!-- Chart 3: Pekerjaan (Horizontal Bar) -->
@@ -65,7 +69,6 @@
                 <div class="relative h-80 md:h-96 w-full">
                     <canvas id="pekerjaanChart"></canvas>
                 </div>
-                <p class="text-xs text-gray-400 mt-4 text-center">*Berdasarkan sampel 1.828 angkatan kerja aktif.</p>
             </div>
 
         </div>
@@ -79,6 +82,20 @@
 <script>
     document.addEventListener("DOMContentLoaded", function() {
         
+        // Data from Controller
+        const dataLaki = {{ $laki }};
+        const dataPerempuan = {{ $perempuan }};
+        
+        const dataSD = {{ $stats['sd']->value ?? 713 }};
+        const dataSMP = {{ $stats['smp']->value ?? 477 }};
+        const dataSMA = {{ $stats['sma']->value ?? 796 }};
+        const dataSarjana = {{ $stats['sarjana']->value ?? 70 }};
+
+        const dataPetani = {{ $stats['petani']->value ?? 1095 }};
+        const dataPNS = {{ $stats['pns']->value ?? 31 }};
+        const dataWiraswasta = {{ $stats['wiraswasta']->value ?? 41 }};
+        const dataLainnya = {{ $stats['lainnya']->value ?? 200 }};
+
         // 1. Gender Chart (Pie)
         const ctxGender = document.getElementById('genderChart').getContext('2d');
         new Chart(ctxGender, {
@@ -86,8 +103,8 @@
             data: {
                 labels: ['Laki-laki', 'Perempuan'],
                 datasets: [{
-                    data: [1229, 1156],
-                    backgroundColor: ['#3b82f6', '#ec4899'], // Tailwind Blue-500 & Pink-500
+                    data: [dataLaki, dataPerempuan],
+                    backgroundColor: ['#3b82f6', '#ec4899'],
                     borderWidth: 0,
                     hoverOffset: 4
                 }]
@@ -107,10 +124,10 @@
         new Chart(ctxPendidikan, {
             type: 'bar',
             data: {
-                labels: ['SD/Sederajat', 'SLTP', 'SLTA', 'D1-D3', 'S1', 'S2-S3'],
+                labels: ['Tamat SD/Sederajat', 'Tamat SMP/Sederajat', 'Tamat SMA/Sederajat', 'Sarjana'],
                 datasets: [{
                     label: 'Jumlah Penduduk',
-                    data: [713, 477, 796, (7+5+12), 70, (2+3)],
+                    data: [dataSD, dataSMP, dataSMA, dataSarjana],
                     backgroundColor: '#16a34a', // Primary Green
                     borderRadius: 6,
                     barPercentage: 0.6
@@ -132,15 +149,14 @@
         // 3. Pekerjaan Chart (Horizontal Bar)
         const ctxPekerjaan = document.getElementById('pekerjaanChart').getContext('2d');
         new Chart(ctxPekerjaan, {
-            type: 'bar', // Using indexAxis: 'y' to make it horizontal
+            type: 'bar',
             data: {
-                labels: ['Petani', 'Buruh Tani', 'Buruh Harian', 'Pertukangan', 'UMKM', 'PNS/Honorer', 'Lainnya'],
+                labels: ['Petani/Pekebun', 'PNS/TNI/POLRI', 'Wiraswasta', 'Lainnya'],
                 datasets: [{
                     label: 'Jumlah Orang',
-                    data: [1095, 302, 256, 63, 41, 31, (21+15+12+4+3)],
+                    data: [dataPetani, dataPNS, dataWiraswasta, dataLainnya],
                     backgroundColor: [
-                        '#16a34a', '#22c55e', '#4ade80', '#86efac', 
-                        '#bbf7d0', '#14b8a6', '#94a3b8'
+                        '#16a34a', '#22c55e', '#4ade80', '#86efac'
                     ],
                     borderRadius: 6,
                 }]

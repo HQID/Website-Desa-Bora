@@ -10,9 +10,15 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $postCount = Post::count();
-        $publishedCount = Post::where('status', 'published')->count();
+        $postCount = \App\Models\Post::count();
+        $publishedCount = \App\Models\Post::where('status', 'published')->count();
+        
+        // Sum total population (Laki-laki + Perempuan or just total if we store it as a single row)
+        // Usually stored as a specific key or sum of groups. We'll default to 0 for now.
+        $populationCount = \App\Models\Statistic::where('group', 'penduduk')->sum('value') ?? 0;
+        
+        $galleryCount = \App\Models\GalleryItem::count();
 
-        return view('admin.dashboard', compact('postCount', 'publishedCount'));
+        return view('admin.dashboard', compact('postCount', 'publishedCount', 'populationCount', 'galleryCount'));
     }
 }

@@ -6,12 +6,12 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-// Fase 2 Routes
-Route::view('/profil/sejarah', 'pages.sejarah');
-Route::view('/infografis', 'pages.infografis');
-Route::view('/kabar-desa', 'pages.kabar_desa');
-Route::view('/transparansi', 'pages.transparansi');
-Route::view('/kontak', 'pages.kontak');
+// Fase 2 & 3: Public Routes
+Route::get('/profil/sejarah', [\App\Http\Controllers\PageController::class, 'sejarah'])->name('sejarah');
+Route::get('/infografis', [\App\Http\Controllers\PageController::class, 'infografis'])->name('infografis');
+Route::get('/kabar-desa', [\App\Http\Controllers\PageController::class, 'kabarDesa'])->name('kabar_desa');
+Route::get('/transparansi', [\App\Http\Controllers\PageController::class, 'transparansi'])->name('transparansi');
+Route::get('/kontak', [\App\Http\Controllers\PageController::class, 'kontak'])->name('kontak');
 
 // Fase 3: Admin Routes
 Route::get('/admin/login', [\App\Http\Controllers\AuthController::class, 'login'])->name('login');
@@ -20,4 +20,8 @@ Route::post('/admin/logout', [\App\Http\Controllers\AuthController::class, 'logo
 
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
+    
+    Route::resource('posts', \App\Http\Controllers\Admin\PostController::class);
+    Route::resource('statistics', \App\Http\Controllers\Admin\StatisticController::class)->only(['index', 'store']);
+    Route::resource('gallery', \App\Http\Controllers\Admin\GalleryController::class);
 });

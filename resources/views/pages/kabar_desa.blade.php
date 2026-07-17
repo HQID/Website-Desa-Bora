@@ -31,86 +31,39 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Card 1 -->
-            <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 flex flex-col h-full group">
-                <div class="relative h-56 overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1588880331179-bc9b93a8cb5e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Berita" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    <div class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">Pembangunan</div>
-                </div>
-                <div class="p-8 flex flex-col flex-grow">
-                    <div class="flex items-center gap-4 text-xs text-gray-400 mb-4 border-b border-gray-100 pb-4">
-                        <span class="flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> 12 Juli 2026</span>
-                        <span class="flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg> Admin Desa</span>
+            @forelse($posts as $post)
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 flex flex-col h-full group">
+                    <div class="relative h-56 overflow-hidden bg-gray-100">
+                        @if($post->featured_image)
+                            <img src="{{ Storage::url($post->featured_image) }}" alt="{{ $post->title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        @else
+                            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80" alt="Placeholder" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        @endif
+                        <div class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-sm capitalize">{{ $post->category }}</div>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition line-clamp-2">Penyelesaian Rabat Beton Sepanjang 300m di Dusun 2</h3>
-                    <p class="text-gray-600 text-sm mb-6 flex-grow line-clamp-3">Pemerintah Desa Bora bersama warga Dusun 2 telah sukses menyelesaikan proyek gotong royong pengecoran jalan rabat beton yang bersumber dari Dana Desa tahap awal.</p>
-                    <a href="#" class="text-primary font-bold text-sm uppercase tracking-wider flex items-center gap-2 group-hover:gap-3 transition-all">Baca Lengkap <span class="text-xl">→</span></a>
-                </div>
-            </div>
-
-            <!-- Card 2 -->
-            <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 flex flex-col h-full group">
-                <div class="relative h-56 overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1601056586321-df691df0f027?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Berita" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    <div class="absolute top-4 left-4 bg-blue-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">Kesehatan</div>
-                </div>
-                <div class="p-8 flex flex-col flex-grow">
-                    <div class="flex items-center gap-4 text-xs text-gray-400 mb-4 border-b border-gray-100 pb-4">
-                        <span class="flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> 10 Juli 2026</span>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <div class="flex items-center gap-4 text-xs text-gray-400 mb-4 border-b border-gray-100 pb-4">
+                            <span class="flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> {{ $post->published_at ? $post->published_at->translatedFormat('d F Y') : $post->created_at->translatedFormat('d F Y') }}</span>
+                            <span class="flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg> Admin Desa</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition line-clamp-2">{{ $post->title }}</h3>
+                        <p class="text-gray-600 text-sm mb-6 flex-grow line-clamp-3">{{ Str::limit(strip_tags($post->content), 120) }}</p>
+                        <a href="#" class="text-primary font-bold text-sm uppercase tracking-wider flex items-center gap-2 group-hover:gap-3 transition-all">Baca Lengkap <span class="text-xl">→</span></a>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition line-clamp-2">Pengadaan Alat Kesehatan Baru untuk 3 Posyandu</h3>
-                    <p class="text-gray-600 text-sm mb-6 flex-grow line-clamp-3">Sebagai upaya mencegah stunting, Desa Bora mendistribusikan alat ukur dan timbangan digital akurasi tinggi ke seluruh posyandu yang ada di setiap dusun.</p>
-                    <a href="#" class="text-primary font-bold text-sm uppercase tracking-wider flex items-center gap-2 group-hover:gap-3 transition-all">Baca Lengkap <span class="text-xl">→</span></a>
                 </div>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 flex flex-col h-full group">
-                <div class="relative h-56 overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1534073828943-f801091bb18c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Berita" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    <div class="absolute top-4 left-4 bg-orange-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">Bantuan</div>
+            @empty
+                <div class="col-span-full py-12 text-center">
+                    <p class="text-gray-500 text-lg">Belum ada kabar desa yang diterbitkan.</p>
                 </div>
-                <div class="p-8 flex flex-col flex-grow">
-                    <div class="flex items-center gap-4 text-xs text-gray-400 mb-4 border-b border-gray-100 pb-4">
-                        <span class="flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> 05 Juli 2026</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition line-clamp-2">Bedah 13 Rumah Warga Kurang Mampu Telah Rampung</h3>
-                    <p class="text-gray-600 text-sm mb-6 flex-grow line-clamp-3">Program bedah rumah sehat tahap pertama tahun ini telah diserahterimakan kepada 13 keluarga penerima manfaat.</p>
-                    <a href="#" class="text-primary font-bold text-sm uppercase tracking-wider flex items-center gap-2 group-hover:gap-3 transition-all">Baca Lengkap <span class="text-xl">→</span></a>
-                </div>
-            </div>
-            
-            <!-- Card 4 -->
-            <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 flex flex-col h-full group">
-                <div class="relative h-56 overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1577563908411-5077b6dc7624?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Berita" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    <div class="absolute top-4 left-4 bg-green-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">Pertanian</div>
-                </div>
-                <div class="p-8 flex flex-col flex-grow">
-                    <div class="flex items-center gap-4 text-xs text-gray-400 mb-4 border-b border-gray-100 pb-4">
-                        <span class="flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> 28 Juni 2026</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition line-clamp-2">Penyaluran Bibit Jagung Hibrida kepada Kelompok Tani</h3>
-                    <p class="text-gray-600 text-sm mb-6 flex-grow line-clamp-3">Untuk meningkatkan produktivitas panen, desa menyalurkan 2 ton bibit unggul kepada perwakilan kelompok tani dari seluruh dusun.</p>
-                    <a href="#" class="text-primary font-bold text-sm uppercase tracking-wider flex items-center gap-2 group-hover:gap-3 transition-all">Baca Lengkap <span class="text-xl">→</span></a>
-                </div>
-            </div>
+            @endforelse
         </div>
 
         <!-- Pagination -->
-        <div class="flex justify-center mt-12">
-            <nav class="flex items-center gap-2">
-                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full border border-gray-200 text-gray-400 hover:text-primary hover:border-primary transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
-                </a>
-                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-primary text-white font-bold shadow-md">1</a>
-                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full border border-gray-200 text-gray-600 hover:bg-gray-50 transition">2</a>
-                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full border border-gray-200 text-gray-600 hover:bg-gray-50 transition">3</a>
-                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full border border-gray-200 text-gray-400 hover:text-primary hover:border-primary transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                </a>
-            </nav>
-        </div>
+        @if($posts->hasPages())
+            <div class="flex justify-center mt-12">
+                {{ $posts->links() }}
+            </div>
+        @endif
 
     </div>
 </section>
