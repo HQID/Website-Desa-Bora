@@ -6,7 +6,7 @@
 
 <!-- Header Banner -->
 <section class="relative w-full h-[300px] md:h-[400px] overflow-hidden">
-    <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Transparansi Dana" class="absolute inset-0 w-full h-full object-cover">
+    <img src="{{ asset('images/bg-kabar.webp') }}" alt="Transparansi Dana" class="absolute inset-0 w-full h-full object-cover">
     <div class="absolute inset-0 bg-black/60"></div>
     <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4 mt-16">
         <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">

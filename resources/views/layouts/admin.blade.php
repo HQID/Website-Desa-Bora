@@ -22,7 +22,7 @@
         <!-- Brand -->
         <div class="h-16 flex items-center px-6 border-b border-gray-100">
             <a href="/" target="_blank" class="flex items-center gap-2 group text-gray-900 hover:text-primary transition" title="Lihat Web Publik">
-                <img src="/sigi.ico" alt="Logo" class="h-6 w-auto">
+                <img src="{{ asset('sigi.png') }}" alt="Logo" class="h-6 w-auto">
                 <span class="font-bold text-sm tracking-wide">CMS DESA BORA</span>
                 <svg class="w-4 h-4 text-gray-400 group-hover:text-primary ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
             </a>

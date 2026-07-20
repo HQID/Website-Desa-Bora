@@ -22,7 +22,7 @@
                 <!-- Logo -->
                 <div class="flex-shrink-0">
                     <a href="/" class="flex items-center gap-3 group">
-                        <img src="/sigi.ico" alt="Logo Sigi" class="h-10 w-auto">
+                        <img src="{{ asset('sigi.png') }}" alt="Logo Sigi" class="h-10 w-auto">
                         <div class="flex flex-col">
                             <span id="logo-title" class="text-white font-bold text-lg leading-none transition-colors">Desa Bora</span>
                             <span id="logo-subtitle" class="text-white/80 font-medium text-xs transition-colors mt-0.5">Kabupaten Sigi</span>

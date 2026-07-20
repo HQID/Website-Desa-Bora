@@ -6,7 +6,7 @@
 
 <!-- Header Banner -->
 <section class="relative w-full h-[400px] md:h-[500px] overflow-hidden">
-    <img src="https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Pemandangan Desa Bora" class="absolute inset-0 w-full h-full object-cover">
+    <img src="{{ asset('images/bg-sejarah.webp') }}" alt="Pemandangan Desa Bora" class="absolute inset-0 w-full h-full object-cover">
     <div class="absolute inset-0 bg-black/50"></div>
     <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4 mt-16">
         <h1 class="text-4xl md:text-5xl lg:text-6xl text-white mb-4 font-bold tracking-tight">
@@ -42,7 +42,7 @@
                     </div>
                     <h3 class="text-2xl font-bold text-gray-900 mb-4">Visi</h3>
                     <p class="text-lg text-gray-700 leading-relaxed font-medium italic">
-                        "Terwujudnya Desa Bora yang Mandiri, Sejahtera, Transparan, dan Berbudaya melalui Tata Kelola Pemerintahan yang Bersih dan Inovatif."
+                        "Desa Bora yang mandiri dan kompetitif melalui pemberdayaan sumberdaya pembangunan berkelanjutan."
                     </p>
                 </div>
                 
@@ -55,19 +55,23 @@
                     <ul class="space-y-4">
                         <li class="flex items-start gap-3 text-gray-600">
                             <span class="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</span>
-                            Meningkatkan kualitas pelayanan publik berbasis digitalisasi dan transparansi.
+                            Meningkatkan kualitas sumberdaya manusia dan pemberdayaan masyarakat (Human Resources dan Human Capital)
                         </li>
                         <li class="flex items-start gap-3 text-gray-600">
                             <span class="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</span>
-                            Membangun dan memelihara infrastruktur dasar desa secara merata dan berkeadilan.
+                            Meningkatkan ekonomi kerakyatan berbasis pertanian dan perkebunan.
                         </li>
                         <li class="flex items-start gap-3 text-gray-600">
                             <span class="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</span>
-                            Memberdayakan ekonomi kerakyatan melalui dukungan terhadap UMKM dan sektor pertanian.
+                            Melaksanakan tugas dan fungsi pemerintahan desa yang baik dan amanah (Good Governance), Menegakkan supremasi hukum, dan mengaktualisasikan nilai-nilai transparansi dan akuntabilitas publik.
                         </li>
                         <li class="flex items-start gap-3 text-gray-600">
                             <span class="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">4</span>
-                            Melestarikan nilai-nilai budaya dan adat istiadat peninggalan Kerajaan Sigi.
+                            Melaksanakan pengelolaan, penataan, dan pelestarian sumber daya alam yang berwawasan lingkungan.
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-600">
+                            <span class="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">5</span>
+                            Meningkatkan Ketahanan Lembaga Kemasyarakatan dalam pembangunan (Social Capital).
                         </li>
                     </ul>
                 </div>
@@ -85,238 +89,157 @@
             </div>
 
             <!-- CSS Grid Org Chart -->
-            <div class="flex flex-col items-center justify-center py-4 overflow-x-auto">
-                <div class="min-w-[800px] text-center">
+            <div class="flex flex-col items-center justify-center py-10 overflow-x-auto w-full">
+                <div class="min-w-[920px] text-center relative px-2 py-4">
                     
-                    <!-- Level 1: Kades -->
-                    <div class="flex justify-center mb-8 relative hover:z-50">
-                        <!-- Line down -->
-                        <div class="absolute h-8 w-px bg-gray-300 top-full left-1/2"></div>
-                        
-                        <div class="bg-primary text-white p-4 rounded-2xl w-64 shadow-lg relative z-10 hover:z-50 group cursor-pointer transition-all hover:shadow-xl hover:-translate-y-1">
-                            <p class="font-bold text-lg mb-1">Kepala Desa</p>
-                            <p class="text-white/80 text-sm">Nama Kades</p>
-                            
-                            <!-- Tooltip (Down, Center) -->
-                            <div class="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-64 bg-white text-gray-800 rounded-2xl p-4 shadow-2xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform -translate-y-2 group-hover:translate-y-0 z-50 pointer-events-none text-left">
-                                <div class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-t border-l border-gray-100 transform rotate-45"></div>
-                                <div class="flex items-center gap-3 mb-2 relative z-10">
-                                    <div class="w-10 h-10 rounded-full overflow-hidden shrink-0 border-2 border-primary/20 shadow-sm">
-                                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=150&q=80" alt="Foto Kades" class="w-full h-full object-cover">
-                                    </div>
-                                    <div>
-                                        <p class="font-bold text-sm leading-tight text-gray-900">Nama Kades</p>
-                                        <p class="text-[10px] text-primary uppercase font-bold tracking-wider mt-0.5">Kepala Desa</p>
-                                    </div>
-                                </div>
-                                <p class="text-xs text-gray-500 leading-relaxed relative z-10">Pemegang kekuasaan tertinggi di desa yang memimpin penyelenggaraan pemerintahan, pembangunan, dan pembinaan kemasyarakatan.</p>
-                            </div>
-                        </div>
-                    </div>
+                    <!-- Trunk Line from Kades down to Kadus -->
+                    <div class="absolute w-px bg-gray-300 left-1/2 top-16 bottom-24 -translate-x-1/2 z-0"></div>
 
-                    <!-- Level 2: Sekdes & BPD -->
-                    <div class="flex justify-center mb-8 relative w-full hover:z-50">
-                        <!-- Horizontal connector line from center to BPD -->
-                        <div class="absolute h-px w-[10rem] bg-gray-300 top-1/2 right-1/2"></div>
+                    <!-- Level 1: Kades & BPD -->
+                    <div class="flex justify-center relative hover:z-50 h-20 items-center z-10">
+                        <!-- Horizontal line to BPD -->
+                        <div class="absolute h-px w-16 bg-gray-300 border-dashed border-t-2 border-gray-400 top-1/2 right-[calc(50%+7rem)] z-0"></div>
                         
-                        <!-- BPD (Left branch) -->
-                        <div class="absolute right-[calc(50%+10rem)] top-1/2 -translate-y-1/2 flex items-center hover:z-50">
-                            <div class="bg-gray-100 border border-gray-200 text-gray-700 p-3 rounded-xl w-48 shadow-sm relative z-10 hover:z-50 group cursor-pointer transition-all hover:shadow-md hover:border-gray-300">
+                        <!-- BPD Box (Left) -->
+                        <div class="absolute right-[calc(50%+11rem)] top-1/2 -translate-y-1/2 z-10">
+                            <div class="bg-gray-100 border border-gray-300 text-gray-700 p-3 rounded-xl w-[160px] shadow-sm relative transition-all hover:shadow-md">
                                 <p class="font-bold text-sm mb-0.5">BPD</p>
-                                <p class="text-gray-500 text-xs">Badan Permusyawaratan</p>
-
-                                <!-- Tooltip (Down, Left Aligned) -->
-                                <div class="absolute top-full left-0 mt-3 w-64 bg-white text-gray-800 rounded-2xl p-4 shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform -translate-y-2 group-hover:translate-y-0 z-50 pointer-events-none text-left">
-                                    <div class="absolute -top-1.5 left-24 -translate-x-1/2 w-3 h-3 bg-white border-t border-l border-gray-100 transform rotate-45"></div>
-                                    <div class="flex items-center gap-3 mb-2 relative z-10">
-                                        <div class="w-10 h-10 rounded-full overflow-hidden shrink-0 border-2 border-gray-200 shadow-sm">
-                                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" alt="Foto BPD" class="w-full h-full object-cover">
-                                        </div>
-                                        <div>
-                                            <p class="font-bold text-sm leading-tight text-gray-900">Ketua BPD</p>
-                                            <p class="text-[10px] text-gray-500 uppercase font-bold tracking-wider mt-0.5">Mitra Kades</p>
-                                        </div>
-                                    </div>
-                                    <p class="text-xs text-gray-500 leading-relaxed relative z-10">Lembaga perwujudan demokrasi dalam penyelenggaraan pemerintahan desa yang membahas dan menyepakati Rancangan Peraturan Desa.</p>
-                                </div>
+                                <p class="text-gray-500 text-xs">Achyar Syawal</p>
                             </div>
                         </div>
 
-                        <!-- Sekdes (Center) -->
-                        <div class="relative hover:z-50">
-                            <!-- Line up -->
-                            <div class="absolute h-8 w-px bg-gray-300 bottom-full left-1/2"></div>
-                            <!-- Line down -->
-                            <div class="absolute h-8 w-px bg-gray-300 top-full left-1/2"></div>
-                            
-                            <div class="bg-blue-50 border border-blue-200 text-blue-700 p-4 rounded-2xl w-64 shadow-md relative z-10 hover:z-50 group cursor-pointer transition-all hover:shadow-lg hover:-translate-y-1">
-                                <p class="font-bold text-lg mb-1">Sekretaris Desa</p>
-                                <p class="text-blue-500 text-sm">Nama Sekdes</p>
-                                
-                                <!-- Tooltip (Down, Center) -->
-                                <div class="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-64 bg-white text-gray-800 rounded-2xl p-4 shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform -translate-y-2 group-hover:translate-y-0 z-50 pointer-events-none text-left">
-                                    <div class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-t border-l border-gray-100 transform rotate-45"></div>
-                                    <div class="flex items-center gap-3 mb-2 relative z-10">
-                                        <div class="w-10 h-10 rounded-full overflow-hidden shrink-0 border-2 border-blue-200 shadow-sm">
-                                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=150&q=80" alt="Foto Sekdes" class="w-full h-full object-cover">
-                                        </div>
-                                        <div>
-                                            <p class="font-bold text-sm leading-tight text-gray-900">Nama Sekdes</p>
-                                            <p class="text-[10px] text-blue-600 uppercase font-bold tracking-wider mt-0.5">Sekdes</p>
-                                        </div>
-                                    </div>
-                                    <p class="text-xs text-gray-500 leading-relaxed relative z-10">Membantu Kepala Desa dalam bidang administrasi pemerintahan serta mengoordinasikan urusan umum dan perlengkapan.</p>
-                                </div>
-                            </div>
+                        <!-- Kades Box (Center) -->
+                        <div class="relative z-10 bg-primary border border-primary-dark text-white p-4 rounded-2xl w-[220px] shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl mx-auto">
+                            <p class="font-bold text-lg mb-1">Kepala Desa</p>
+                            <p class="text-white/90 text-sm">Kusmayadi</p>
                         </div>
                     </div>
 
-                    <!-- Level 3: Kaur & Kasi -->
-                    <div class="flex justify-center mb-8 relative hover:z-50">
-                        <!-- Horizontal trunk line for Kaur/Kasi -->
-                        <div class="absolute h-px w-[600px] bg-gray-300 top-0 left-1/2 -translate-x-1/2"></div>
+                    <!-- Level 2 & 3: Branches -->
+                    <div class="w-full flex justify-center mt-12 relative z-10">
+                        <!-- Horizontal Split Line from Left Center to Right Center -->
+                        <div class="absolute h-px w-[472px] bg-gray-300 top-0 left-1/2 -translate-x-1/2 z-0"></div>
                         
-                        <div class="flex justify-between w-[640px] pt-8 hover:z-50">
-                            <!-- Branch 1: Kaur Keuangan -->
-                            <div class="relative w-48 group cursor-pointer z-10 hover:z-50">
-                                <div class="absolute h-8 w-px bg-gray-300 bottom-full left-1/2"></div>
-                                <div class="bg-white border border-gray-200 text-gray-800 p-3 rounded-xl shadow-sm transition-all group-hover:shadow-md group-hover:border-primary/50 group-hover:-translate-y-0.5">
-                                    <p class="font-bold text-sm mb-0.5">Kaur Keuangan</p>
-                                    <p class="text-gray-500 text-xs">Nama Pejabat</p>
-                                </div>
-                                <!-- Tooltip (Up, Left Aligned) -->
-                                <div class="absolute bottom-full left-0 mb-3 w-64 bg-white text-gray-800 rounded-2xl p-4 shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50 pointer-events-none text-left">
-                                    <div class="flex items-center gap-3 mb-2">
-                                        <div class="w-10 h-10 rounded-full overflow-hidden shrink-0 border-2 border-gray-200 shadow-sm">
-                                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=150&q=80" alt="Foto Kaur" class="w-full h-full object-cover">
-                                        </div>
-                                        <div>
-                                            <p class="font-bold text-sm leading-tight text-gray-900">Nama Pejabat</p>
-                                            <p class="text-[10px] text-gray-500 uppercase font-bold tracking-wider mt-0.5">Kaur Keuangan</p>
-                                        </div>
-                                    </div>
-                                    <p class="text-xs text-gray-500 leading-relaxed">Bertanggung jawab atas administrasi keuangan desa dan penyusunan laporan APBDes.</p>
-                                    <div class="absolute -bottom-1.5 left-24 -translate-x-1/2 w-3 h-3 bg-white border-b border-r border-gray-100 transform rotate-45"></div>
-                                </div>
-                            </div>
+                        <div class="flex justify-center gap-8 w-[912px]">
                             
-                            <!-- Branch 2: Kasi Pemerintahan -->
-                            <div class="relative w-48 group cursor-pointer z-10 hover:z-50">
-                                <div class="absolute h-8 w-px bg-gray-300 bottom-full left-1/2"></div>
-                                <div class="bg-white border border-gray-200 text-gray-800 p-3 rounded-xl shadow-sm transition-all group-hover:shadow-md group-hover:border-primary/50 group-hover:-translate-y-0.5">
-                                    <p class="font-bold text-sm mb-0.5">Kasi Pemerintahan</p>
-                                    <p class="text-gray-500 text-xs">Nama Pejabat</p>
-                                </div>
-                                <!-- Tooltip (Up, Center) -->
-                                <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-64 bg-white text-gray-800 rounded-2xl p-4 shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50 pointer-events-none text-left">
-                                    <div class="flex items-center gap-3 mb-2">
-                                        <div class="w-10 h-10 rounded-full overflow-hidden shrink-0 border-2 border-gray-200 shadow-sm">
-                                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Foto Kasi" class="w-full h-full object-cover">
+                            <!-- LEFT SIDE (3 Kasi) -->
+                            <div class="w-[440px] flex flex-col items-center relative">
+                                <!-- Straight line down to Kasi distribution -->
+                                <div class="w-px h-[124px] bg-gray-300 z-0"></div>
+                                
+                                <!-- Horizontal distribution for Kasis -->
+                                <div class="relative w-full">
+                                    <div class="absolute h-px w-[304px] bg-gray-300 top-0 left-1/2 -translate-x-1/2 z-0"></div>
+                                    <div class="flex justify-between w-full pt-6 relative z-10">
+                                        <!-- Kasi 1 -->
+                                        <div class="relative w-[136px] group">
+                                            <div class="absolute h-6 w-px bg-gray-300 bottom-full left-1/2 z-0"></div>
+                                            <div class="bg-white border border-gray-200 text-gray-800 px-2 py-3 rounded-xl shadow-sm transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-md relative z-10">
+                                                <p class="font-bold text-[11px] mb-1 leading-tight">Kasi Pemerintahan</p>
+                                                <p class="text-gray-500 text-[10px]">Nurhidayat</p>
+                                            </div>
                                         </div>
-                                        <div>
-                                            <p class="font-bold text-sm leading-tight text-gray-900">Nama Pejabat</p>
-                                            <p class="text-[10px] text-gray-500 uppercase font-bold tracking-wider mt-0.5">Kasi Pemerintahan</p>
+                                        <!-- Kasi 2 -->
+                                        <div class="relative w-[136px] group">
+                                            <div class="absolute h-6 w-px bg-gray-300 bottom-full left-1/2 z-0"></div>
+                                            <div class="bg-white border border-gray-200 text-gray-800 px-2 py-3 rounded-xl shadow-sm transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-md relative z-10">
+                                                <p class="font-bold text-[11px] mb-1 leading-tight">Kasi Kesejahteraan</p>
+                                                <p class="text-gray-500 text-[10px]">Moh. Fadhil</p>
+                                            </div>
+                                        </div>
+                                        <!-- Kasi 3 -->
+                                        <div class="relative w-[136px] group">
+                                            <div class="absolute h-6 w-px bg-gray-300 bottom-full left-1/2 z-0"></div>
+                                            <div class="bg-white border border-gray-200 text-gray-800 px-2 py-3 rounded-xl shadow-sm transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-md relative z-10">
+                                                <p class="font-bold text-[11px] mb-1 leading-tight">Kasi Pelayanan</p>
+                                                <p class="text-gray-500 text-[10px]">Salman Faris</p>
+                                            </div>
                                         </div>
                                     </div>
-                                    <p class="text-xs text-gray-500 leading-relaxed">Melaksanakan manajemen tata praja pemerintahan dan pembinaan ketentraman wilayah.</p>
-                                    <div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-b border-r border-gray-100 transform rotate-45"></div>
                                 </div>
                             </div>
 
-                            <!-- Branch 3: Kasi Kesejahteraan -->
-                            <div class="relative w-48 group cursor-pointer z-10 hover:z-50">
-                                <div class="absolute h-8 w-px bg-gray-300 bottom-full left-1/2"></div>
-                                <div class="bg-white border border-gray-200 text-gray-800 p-3 rounded-xl shadow-sm transition-all group-hover:shadow-md group-hover:border-primary/50 group-hover:-translate-y-0.5">
-                                    <p class="font-bold text-sm mb-0.5">Kasi Kesejahteraan</p>
-                                    <p class="text-gray-500 text-xs">Nama Pejabat</p>
+                            <!-- RIGHT SIDE (Sekdes & Kaurs) -->
+                            <div class="w-[440px] flex flex-col items-center relative">
+                                <!-- Line connecting to Sekdes -->
+                                <div class="w-px h-8 bg-gray-300 z-0"></div>
+                                
+                                <!-- Sekdes Box -->
+                                <div class="bg-blue-50 border border-blue-200 text-blue-700 p-3 rounded-xl w-[200px] shadow-sm transition-all hover:-translate-y-1 hover:shadow-md relative z-10 h-[60px] flex flex-col justify-center">
+                                    <p class="font-bold text-sm mb-0.5">Sekretaris Desa</p>
+                                    <p class="text-blue-600 text-[11px]">Lutfin</p>
                                 </div>
-                                <!-- Tooltip (Up, Right Aligned) -->
-                                <div class="absolute bottom-full right-0 mb-3 w-64 bg-white text-gray-800 rounded-2xl p-4 shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50 pointer-events-none text-left">
-                                    <div class="flex items-center gap-3 mb-2">
-                                        <div class="w-10 h-10 rounded-full overflow-hidden shrink-0 border-2 border-gray-200 shadow-sm">
-                                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80" alt="Foto Kasi" class="w-full h-full object-cover">
+                                
+                                <!-- Line down from Sekdes to Kaurs -->
+                                <div class="w-px h-8 bg-gray-300 z-0"></div>
+                                
+                                <!-- Horizontal distribution for Kaurs -->
+                                <div class="relative w-full">
+                                    <div class="absolute h-px w-[304px] bg-gray-300 top-0 left-1/2 -translate-x-1/2 z-0"></div>
+                                    <div class="flex justify-between w-full pt-6 relative z-10">
+                                        <!-- Kaur 1 -->
+                                        <div class="relative w-[136px] group">
+                                            <div class="absolute h-6 w-px bg-gray-300 bottom-full left-1/2 z-0"></div>
+                                            <div class="bg-white border border-gray-200 text-gray-800 px-2 py-3 rounded-xl shadow-sm transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-md relative z-10">
+                                                <p class="font-bold text-[11px] mb-1 leading-tight">Kaur Keuangan</p>
+                                                <p class="text-gray-500 text-[10px]">Khairul Nizam</p>
+                                            </div>
                                         </div>
-                                        <div>
-                                            <p class="font-bold text-sm leading-tight text-gray-900">Nama Pejabat</p>
-                                            <p class="text-[10px] text-gray-500 uppercase font-bold tracking-wider mt-0.5">Kasi Kesejahteraan</p>
+                                        <!-- Kaur 2 -->
+                                        <div class="relative w-[136px] group">
+                                            <div class="absolute h-6 w-px bg-gray-300 bottom-full left-1/2 z-0"></div>
+                                            <div class="bg-white border border-gray-200 text-gray-800 px-2 py-3 rounded-xl shadow-sm transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-md relative z-10">
+                                                <p class="font-bold text-[11px] mb-1 leading-tight">Kaur Umum & TU</p>
+                                                <p class="text-gray-500 text-[10px]">Hamlan</p>
+                                            </div>
+                                        </div>
+                                        <!-- Kaur 3 -->
+                                        <div class="relative w-[136px] group">
+                                            <div class="absolute h-6 w-px bg-gray-300 bottom-full left-1/2 z-0"></div>
+                                            <div class="bg-white border border-gray-200 text-gray-800 px-2 py-3 rounded-xl shadow-sm transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-md relative z-10">
+                                                <p class="font-bold text-[11px] mb-1 leading-tight">Kaur Perencanaan</p>
+                                                <p class="text-gray-500 text-[10px]">Bambang Cahyadi</p>
+                                            </div>
                                         </div>
                                     </div>
-                                    <p class="text-xs text-gray-500 leading-relaxed">Melaksanakan pembangunan sarana prasarana perdesaan dan pembinaan kesehatan masyarakat.</p>
-                                    <div class="absolute -bottom-1.5 right-24 -translate-x-1/2 w-3 h-3 bg-white border-b border-r border-gray-100 transform rotate-45"></div>
                                 </div>
                             </div>
+
                         </div>
                     </div>
 
-                    <!-- Level 4: Kepala Dusun -->
-                    <div class="flex justify-center relative hover:z-50">
-                        <!-- Horizontal trunk line for Dusun -->
-                        <div class="flex gap-6 hover:z-50">
-                            <!-- Dusun 1 -->
-                            <div class="relative group cursor-pointer z-10 hover:z-50">
-                                <div class="bg-green-50 border border-green-200 text-green-700 p-3 rounded-xl w-40 shadow-sm transition-all group-hover:shadow-md group-hover:-translate-y-0.5">
-                                    <p class="font-bold text-sm mb-0.5">Kepala Dusun I</p>
-                                    <p class="text-green-600/70 text-xs">Nama Kadus</p>
-                                </div>
-                                <!-- Tooltip (Up, Left Aligned) -->
-                                <div class="absolute bottom-full left-0 mb-3 w-64 bg-white text-gray-800 rounded-2xl p-4 shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50 pointer-events-none text-left">
-                                    <div class="flex items-center gap-3 mb-2">
-                                        <div class="w-10 h-10 rounded-full overflow-hidden shrink-0 border-2 border-green-200 shadow-sm">
-                                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="Foto Kadus" class="w-full h-full object-cover">
-                                        </div>
-                                        <div>
-                                            <p class="font-bold text-sm leading-tight text-gray-900">Nama Kadus</p>
-                                            <p class="text-[10px] text-green-600 uppercase font-bold tracking-wider mt-0.5">Kepala Dusun I</p>
-                                        </div>
-                                    </div>
-                                    <p class="text-xs text-gray-500 leading-relaxed">Mengkoordinasikan warga dan pelaksanaan program desa di wilayah Dusun I.</p>
-                                    <div class="absolute -bottom-1.5 left-20 -translate-x-1/2 w-3 h-3 bg-white border-b border-r border-gray-100 transform rotate-45"></div>
+                    <!-- Level 4: Kadus -->
+                    <div class="flex justify-center relative hover:z-50 mt-16 z-10">
+                        <!-- Horizontal trunk line for Level 4 -->
+                        <div class="absolute h-px w-[304px] bg-gray-300 top-0 left-1/2 -translate-x-1/2 z-0"></div>
+                        
+                        <div class="flex justify-between w-[440px] relative z-10 pt-6">
+                            
+                            <!-- Kadus 1 -->
+                            <div class="relative w-[136px] group">
+                                <div class="absolute h-6 w-px bg-gray-300 bottom-full left-1/2 z-0"></div>
+                                <div class="bg-green-50 border border-green-200 text-green-700 p-3 rounded-xl shadow-sm transition-all hover:-translate-y-1 hover:shadow-md relative z-10">
+                                    <p class="font-bold text-[11px] mb-1">Kepala Dusun I</p>
+                                    <p class="text-green-600/80 text-[10px]">Abd. Majid</p>
                                 </div>
                             </div>
-                            
-                            <!-- Dusun 2 -->
-                            <div class="relative group cursor-pointer z-10 hover:z-50">
-                                <div class="bg-green-50 border border-green-200 text-green-700 p-3 rounded-xl w-40 shadow-sm transition-all group-hover:shadow-md group-hover:-translate-y-0.5">
-                                    <p class="font-bold text-sm mb-0.5">Kepala Dusun II</p>
-                                    <p class="text-green-600/70 text-xs">Nama Kadus</p>
+                            <!-- Kadus 2 -->
+                            <div class="relative w-[136px] group">
+                                <div class="absolute h-6 w-px bg-gray-300 bottom-full left-1/2 z-0"></div>
+                                <div class="bg-green-50 border border-green-200 text-green-700 p-3 rounded-xl shadow-sm transition-all hover:-translate-y-1 hover:shadow-md relative z-10">
+                                    <p class="font-bold text-[11px] mb-1">Kepala Dusun II</p>
+                                    <p class="text-green-600/80 text-[10px]">Muh. Karim</p>
                                 </div>
-                                <!-- Tooltip (Up, Center) -->
-                                <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-64 bg-white text-gray-800 rounded-2xl p-4 shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50 pointer-events-none text-left">
-                                    <div class="flex items-center gap-3 mb-2">
-                                        <div class="w-10 h-10 rounded-full overflow-hidden shrink-0 border-2 border-green-200 shadow-sm">
-                                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Foto Kadus" class="w-full h-full object-cover">
-                                        </div>
-                                        <div>
-                                            <p class="font-bold text-sm leading-tight text-gray-900">Nama Kadus</p>
-                                            <p class="text-[10px] text-green-600 uppercase font-bold tracking-wider mt-0.5">Kepala Dusun II</p>
-                                        </div>
-                                    </div>
-                                    <p class="text-xs text-gray-500 leading-relaxed">Mengkoordinasikan warga dan pelaksanaan program desa di wilayah Dusun II.</p>
-                                    <div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-b border-r border-gray-100 transform rotate-45"></div>
+                            </div>
+                            <!-- Kadus 3 -->
+                            <div class="relative w-[136px] group">
+                                <div class="absolute h-6 w-px bg-gray-300 bottom-full left-1/2 z-0"></div>
+                                <div class="bg-green-50 border border-green-200 text-green-700 p-3 rounded-xl shadow-sm transition-all hover:-translate-y-1 hover:shadow-md relative z-10">
+                                    <p class="font-bold text-[11px] mb-1">Kepala Dusun III</p>
+                                    <p class="text-green-600/80 text-[10px]">Sulhan</p>
                                 </div>
                             </div>
 
-                            <!-- Dusun 3 -->
-                            <div class="relative group cursor-pointer z-10 hover:z-50">
-                                <div class="bg-green-50 border border-green-200 text-green-700 p-3 rounded-xl w-40 shadow-sm transition-all group-hover:shadow-md group-hover:-translate-y-0.5">
-                                    <p class="font-bold text-sm mb-0.5">Kepala Dusun III</p>
-                                    <p class="text-green-600/70 text-xs">Nama Kadus</p>
-                                </div>
-                                <!-- Tooltip (Up, Right Aligned) -->
-                                <div class="absolute bottom-full right-0 mb-3 w-64 bg-white text-gray-800 rounded-2xl p-4 shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50 pointer-events-none text-left">
-                                    <div class="flex items-center gap-3 mb-2">
-                                        <div class="w-10 h-10 rounded-full overflow-hidden shrink-0 border-2 border-green-200 shadow-sm">
-                                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="Foto Kadus" class="w-full h-full object-cover">
-                                        </div>
-                                        <div>
-                                            <p class="font-bold text-sm leading-tight text-gray-900">Nama Kadus</p>
-                                            <p class="text-[10px] text-green-600 uppercase font-bold tracking-wider mt-0.5">Kepala Dusun III</p>
-                                        </div>
-                                    </div>
-                                    <p class="text-xs text-gray-500 leading-relaxed">Mengkoordinasikan warga dan pelaksanaan program desa di wilayah Dusun III.</p>
-                                    <div class="absolute -bottom-1.5 right-20 -translate-x-1/2 w-3 h-3 bg-white border-b border-r border-gray-100 transform rotate-45"></div>
-                                </div>
-                            </div>
                         </div>
                     </div>
 

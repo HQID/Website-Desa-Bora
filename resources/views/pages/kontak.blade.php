@@ -6,7 +6,7 @@
 
 <!-- Header Banner -->
 <section class="relative w-full h-[300px] md:h-[400px] overflow-hidden">
-    <img src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Kontak Kami" class="absolute inset-0 w-full h-full object-cover">
+    <img src="{{ asset('images/bg-sejarah.webp') }}" alt="Kontak Kami" class="absolute inset-0 w-full h-full object-cover">
     <div class="absolute inset-0 bg-black/60"></div>
     <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4 mt-16">
         <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">
@@ -60,8 +60,18 @@
                     </ul>
                 </div>
 
-                <div class="w-full h-[300px] rounded-3xl overflow-hidden shadow-sm border border-gray-100 bg-gray-200">
+                <div class="w-full h-[300px] rounded-3xl overflow-hidden shadow-sm border border-gray-100 bg-gray-200 relative">
                     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15954.851996540347!2d119.9575!3d-1.011!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2d8bebb2b781f8f9%3A0x6b825227d8137ba9!2sBora%2C%20Sigi%20Biromaru%2C%20Sigi%20Regency%2C%20Central%20Sulawesi!5e0!3m2!1sen!2sid!4v1715000000000!5m2!1sen!2sid" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    
+                    <!-- Disclaimer Warning -->
+                    <div class="absolute bottom-3 right-3 bg-amber-50/90 backdrop-blur-md border border-amber-200 text-amber-800 p-3 rounded-2xl shadow-lg max-w-xs flex gap-3 items-start pointer-events-none">
+                        <svg class="w-5 h-5 shrink-0 mt-0.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                        <p class="text-[11px] leading-relaxed font-medium">
+                            <strong>Catatan:</strong> Batas wilayah yang ditampilkan pada layanan peta merupakan representasi pihak ketiga dan mungkin memiliki perbedaan dengan batas administratif resmi Desa Bora.
+                        </p>
+                    </div>
                 </div>
             </div>
 
