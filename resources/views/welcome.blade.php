@@ -7,7 +7,7 @@
 <!-- 1. Hero Section -->
 <section class="relative w-full h-[600px] md:h-[700px] lg:h-[800px] overflow-hidden">
     <!-- Hero Background Image -->
-    <img src="{{ asset('images/bg-beranda.webp') }}" alt="Pemandangan Desa Bora" class="absolute inset-0 w-full h-full object-cover">
+    <img src="{{ asset('images/bg-beranda.webp') }}" alt="Pemandangan Desa Bora" class="absolute inset-0 w-full h-full object-cover object-center">
     
     <!-- Gradient Overlay -->
     <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-black/10"></div>
@@ -45,22 +45,30 @@
         </div>
     </div>
 
-    <!-- Pagination Dots / Slider Indicator -->
-    <div class="absolute bottom-6 right-8 flex gap-2">
-        <div class="w-2 h-2 rounded-full bg-white"></div>
-        <div class="w-2 h-2 rounded-full bg-white/50"></div>
-        <div class="w-2 h-2 rounded-full bg-white/50"></div>
-        <div class="w-2 h-2 rounded-full bg-white/50"></div>
-    </div>
-    
     <!-- Video Tour Floating Button -->
     <div class="absolute bottom-10 left-10">
-        <button class="bg-white/20 backdrop-blur-md text-white border border-white/30 px-4 py-2 rounded-full font-medium text-sm flex items-center gap-3 hover:bg-white/30 transition">
-            <div class="w-8 h-8 rounded-full bg-white text-primary flex items-center justify-center pl-1">
+        <button onclick="document.getElementById('videoModal').classList.remove('hidden')" class="bg-white/20 backdrop-blur-md text-white border border-white/30 px-4 py-2 rounded-full font-medium text-sm flex items-center gap-3 hover:bg-white/30 transition cursor-pointer shadow-lg hover:shadow-xl">
+            <div class="w-8 h-8 rounded-full bg-white text-primary flex items-center justify-center pl-1 shadow-sm">
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"></path></svg>
             </div>
             Tonton Video Profil
         </button>
+    </div>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="fixed inset-0 z-[100] hidden bg-black/90 flex items-center justify-center p-4 md:p-10 backdrop-blur-sm transition-all duration-300">
+        <div class="relative w-full max-w-5xl mx-auto">
+            <!-- Tombol Tutup -->
+            <button onclick="document.getElementById('videoModal').classList.add('hidden'); document.getElementById('youtubeIframe').src = document.getElementById('youtubeIframe').src;" class="absolute -top-12 right-0 md:-right-4 text-white/80 hover:text-white transition font-semibold flex items-center gap-2 cursor-pointer z-10 bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full backdrop-blur-md">
+                <span>Tutup</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            
+            <!-- Video Container -->
+            <div class="aspect-video rounded-2xl overflow-hidden shadow-2xl border border-white/10 w-full bg-black/50">
+                <iframe id="youtubeIframe" class="w-full h-full" src="https://www.youtube.com/embed/wD2CP7SFny4?si=P8KlScsw4k0wzv7d" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -161,53 +169,39 @@
         <p class="text-gray-500 mb-12">Berita, pengumuman, dan pencapaian terbaru dari Desa Bora.</p>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
-            <!-- Card 1 -->
-            <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 flex flex-col h-full group">
-                <div class="relative h-48 overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1588880331179-bc9b93a8cb5e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Berita" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    <div class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">Pembangunan</div>
-                </div>
-                <div class="p-6 flex flex-col flex-grow">
-                    <div class="flex items-center gap-4 text-xs text-gray-400 mb-3">
-                        <span class="flex items-center gap-1"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 2 Hari Lalu</span>
+            @forelse($latest_posts as $post)
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 flex flex-col h-full group">
+                    <div class="relative h-48 overflow-hidden bg-gray-100">
+                        @if($post->featured_image)
+                            <img src="{{ Str::startsWith($post->featured_image, 'images/') ? asset($post->featured_image) : Storage::url($post->featured_image) }}" alt="{{ $post->title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        @else
+                            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80" alt="Placeholder" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        @endif
+                        <div class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full capitalize">{{ $post->category }}</div>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition">Penyelesaian Rabat Beton Sepanjang 300m</h3>
-                    <p class="text-gray-600 text-sm mb-6 flex-grow">Proyek pembangunan jalan rabat beton di Dusun 2 telah rampung 100% menggunakan Dana Desa.</p>
-                    <a href="#" class="text-primary font-bold text-sm uppercase tracking-wider flex items-center gap-2 group-hover:gap-3 transition-all">Baca Selengkapnya <span class="text-xl">→</span></a>
-                </div>
-            </div>
-
-            <!-- Card 2 -->
-            <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 flex flex-col h-full group">
-                <div class="relative h-48 overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1601056586321-df691df0f027?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Berita" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    <div class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">Kesehatan</div>
-                </div>
-                <div class="p-6 flex flex-col flex-grow">
-                    <div class="flex items-center gap-4 text-xs text-gray-400 mb-3">
-                        <span class="flex items-center gap-1"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 5 Hari Lalu</span>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center gap-4 text-xs text-gray-400 mb-3 border-b border-gray-100 pb-3">
+                            <span class="flex items-center gap-1"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> {{ $post->published_at ? $post->published_at->diffForHumans() : $post->created_at->diffForHumans() }}</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition line-clamp-2">{{ $post->title }}</h3>
+                        <p class="text-gray-600 text-sm mb-6 flex-grow line-clamp-3">{{ Str::limit(strip_tags($post->content), 100) }}</p>
+                        
+                        <button onclick="openNewsModal({{ $post->id }})" class="text-primary font-bold text-sm uppercase tracking-wider flex items-center gap-2 group-hover:gap-3 transition-all cursor-pointer">Baca Selengkapnya <span class="text-xl">→</span></button>
+                        
+                        <!-- Hidden data for modal -->
+                        <div id="news-data-{{ $post->id }}" class="hidden" 
+                             data-title="{{ $post->title }}" 
+                             data-date="{{ $post->published_at ? $post->published_at->translatedFormat('d F Y') : $post->created_at->translatedFormat('d F Y') }}"
+                             data-image="{{ $post->featured_image ? (Str::startsWith($post->featured_image, 'images/') ? asset($post->featured_image) : Storage::url($post->featured_image)) : 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80' }}">
+                            {!! $post->content !!}
+                        </div>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition">Pengadaan Alat Kesehatan Posyandu</h3>
-                    <p class="text-gray-600 text-sm mb-6 flex-grow">Pemerintah desa menyalurkan alat kesehatan baru untuk meningkatkan pelayanan balita dan ibu hamil.</p>
-                    <a href="#" class="text-primary font-bold text-sm uppercase tracking-wider flex items-center gap-2 group-hover:gap-3 transition-all">Baca Selengkapnya <span class="text-xl">→</span></a>
                 </div>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 flex flex-col h-full group">
-                <div class="relative h-48 overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1534073828943-f801091bb18c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Berita" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    <div class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">Bantuan</div>
+            @empty
+                <div class="col-span-full py-8 text-center text-gray-500">
+                    Belum ada kabar desa yang diterbitkan.
                 </div>
-                <div class="p-6 flex flex-col flex-grow">
-                    <div class="flex items-center gap-4 text-xs text-gray-400 mb-3">
-                        <span class="flex items-center gap-1"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 1 Minggu Lalu</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition">Bedah 13 Rumah Warga Kurang Mampu</h3>
-                    <p class="text-gray-600 text-sm mb-6 flex-grow">Program bedah rumah sehat tahap pertama tahun ini telah diserahterimakan kepada warga.</p>
-                    <a href="#" class="text-primary font-bold text-sm uppercase tracking-wider flex items-center gap-2 group-hover:gap-3 transition-all">Baca Selengkapnya <span class="text-xl">→</span></a>
-                </div>
-            </div>
+            @endforelse
         </div>
         
         <div class="mt-12">
@@ -216,6 +210,62 @@
             </a>
         </div>
     </div>
+
+    <!-- News Detail Pop-up Modal -->
+    <div id="newsModal" class="fixed inset-0 z-[100] hidden bg-black/80 flex items-center justify-center p-4 md:p-10 backdrop-blur-sm transition-all duration-300">
+        <div class="relative w-full max-w-4xl max-h-[90vh] bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
+            <!-- Close Button -->
+            <button onclick="closeNewsModal()" class="absolute top-4 right-4 md:top-6 md:right-6 w-10 h-10 bg-black/10 hover:bg-red-500 text-gray-700 hover:text-white rounded-full flex items-center justify-center transition cursor-pointer z-10">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            
+            <!-- Image Side -->
+            <div class="w-full md:w-2/5 h-64 md:h-auto relative bg-gray-100">
+                <img id="modalImage" src="" alt="News Image" class="absolute inset-0 w-full h-full object-cover">
+            </div>
+            
+            <!-- Content Side -->
+            <div class="w-full md:w-3/5 p-8 md:p-12 overflow-y-auto max-h-[60vh] md:max-h-[90vh]">
+                <div class="flex items-center gap-4 text-xs text-gray-500 mb-6 border-b border-gray-100 pb-4">
+                    <span class="flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> <span id="modalDate"></span></span>
+                    <span class="flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg> Admin Desa</span>
+                </div>
+                
+                <h2 id="modalTitle" class="text-2xl md:text-3xl font-bold text-gray-900 mb-6 leading-snug"></h2>
+                
+                <div id="modalContent" class="prose prose-gray max-w-none text-gray-600 text-sm leading-relaxed">
+                    <!-- Content goes here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openNewsModal(postId) {
+            const dataDiv = document.getElementById('news-data-' + postId);
+            if(dataDiv) {
+                document.getElementById('modalTitle').innerText = dataDiv.getAttribute('data-title');
+                document.getElementById('modalDate').innerText = dataDiv.getAttribute('data-date');
+                document.getElementById('modalImage').src = dataDiv.getAttribute('data-image');
+                document.getElementById('modalContent').innerHTML = dataDiv.innerHTML;
+                
+                document.getElementById('newsModal').classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling under modal
+            }
+        }
+
+        function closeNewsModal() {
+            document.getElementById('newsModal').classList.add('hidden');
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+        
+        // Close on outside click
+        document.getElementById('newsModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeNewsModal();
+            }
+        });
+    </script>
 </section>
 
 <!-- 6. Transparansi Dana Desa -->
@@ -297,7 +347,7 @@
             </div>
             <div class="lg:w-1/2 w-full">
                 <div class="relative w-full h-[400px] rounded-[32px] overflow-hidden group shadow-2xl shadow-black/50">
-                    <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80" alt="Sejarah" class="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-80">
+                    <img src="{{ asset('images/kubur-raja.webp') }}" alt="Sejarah" class="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-80">
                     <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent"></div>
                 </div>
             </div>
@@ -316,7 +366,7 @@
         <!-- Item 1 -->
         <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition duration-300 group">
             <div class="h-56 overflow-hidden relative">
-                <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Infrastruktur" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                <img src="{{ asset('images/jalan-beton.webp') }}" alt="Infrastruktur" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                 <div class="absolute top-4 left-4 bg-white/90 backdrop-blur rounded-full px-3 py-1.5 text-xs font-bold text-gray-800 flex items-center gap-2 shadow-sm">
                     <span class="w-2 h-2 rounded-full bg-primary"></span> Infrastruktur
                 </div>
@@ -330,7 +380,7 @@
         <!-- Item 2 -->
         <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition duration-300 group">
             <div class="h-56 overflow-hidden relative">
-                <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Infrastruktur" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                <img src="{{ asset('images/airpanas-bora.webp') }}" alt="Pariwisata" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                 <div class="absolute top-4 left-4 bg-white/90 backdrop-blur rounded-full px-3 py-1.5 text-xs font-bold text-gray-800 flex items-center gap-2 shadow-sm">
                     <span class="w-2 h-2 rounded-full bg-primary"></span> Pariwisata
                 </div>
@@ -344,14 +394,14 @@
         <!-- Item 3 -->
         <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition duration-300 group">
             <div class="h-56 overflow-hidden relative">
-                <img src="https://images.unsplash.com/photo-1628103323067-9d7a22026cc0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Infrastruktur" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                <img src="{{ asset('images/posyandu-bora.webp') }}" alt="Kesehatan" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                 <div class="absolute top-4 left-4 bg-white/90 backdrop-blur rounded-full px-3 py-1.5 text-xs font-bold text-gray-800 flex items-center gap-2 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-primary"></span> Fasilitas Umum
+                    <span class="w-2 h-2 rounded-full bg-primary"></span> Fasilitas Kesehatan
                 </div>
             </div>
             <div class="p-8">
-                <h4 class="text-xl font-bold text-gray-900 mb-3">Balai Pertemuan Desa</h4>
-                <p class="text-sm text-gray-500 mb-6 line-relaxed">Pusat kegiatan masyarakat dan musyawarah mufakat yang baru direnovasi untuk kenyamanan perangkat desa dan warga.</p>
+                <h4 class="text-xl font-bold text-gray-900 mb-3">Posyandu Terpadu</h4>
+                <p class="text-sm text-gray-500 mb-6 line-relaxed">Fasilitas pelayanan kesehatan dasar dan penimbangan balita yang dikelola oleh, dari, dan untuk masyarakat desa.</p>
                 <a href="/transparansi" class="text-primary font-bold text-sm uppercase tracking-wider flex items-center gap-2 group-hover:gap-3 transition-all">Lihat Detail <span class="text-xl leading-none">→</span></a>
             </div>
         </div>
@@ -361,7 +411,7 @@
 <!-- 9. Footer Pre-CTA -->
 <section>
     <div class="relative w-full h-[400px]">
-        <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Sunset" class="w-full h-full object-cover">
+        <img src="{{ asset('images/pemandangan-bora.webp') }}" alt="Pemandangan Bora" class="w-full h-full object-cover">
         <div class="absolute inset-0 bg-black/50"></div>
         <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
             <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Mari Bangun Desa Bora</h2>

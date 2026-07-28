@@ -6,7 +6,7 @@
 
 <!-- Header Banner -->
 <section class="relative w-full h-[300px] md:h-[400px] overflow-hidden">
-    <img src="{{ asset('images/bg-sejarah.webp') }}" alt="Kontak Kami" class="absolute inset-0 w-full h-full object-cover">
+    <img src="{{ asset('images/welcomebora.webp') }}" alt="Kontak Kami" class="absolute inset-0 w-full h-full object-cover">
     <div class="absolute inset-0 bg-black/60"></div>
     <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4 mt-16">
         <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">
@@ -36,7 +36,7 @@
                             </div>
                             <div>
                                 <h4 class="font-bold text-gray-900">Alamat Kantor</h4>
-                                <p class="text-gray-600 mt-1">Jalan Utama Desa Bora No. 1<br>Kecamatan Sigi Biromaru<br>Kabupaten Sigi, Sulawesi Tengah 94364</p>
+                                <p class="text-gray-600 mt-1">Jalan Pue Ngiro<br>Kecamatan Sigi Kota<br>Kabupaten Sigi, Sulawesi Tengah 94364</p>
                             </div>
                         </li>
                         <li class="flex items-start gap-4">

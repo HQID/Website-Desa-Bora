@@ -3,7 +3,11 @@
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    $latest_posts = \App\Models\Post::where('status', 'published')
+                     ->orderBy('published_at', 'desc')
+                     ->take(3)
+                     ->get();
+    return view('welcome', compact('latest_posts'));
 });
 
 // Fase 2 & 3: Public Routes
