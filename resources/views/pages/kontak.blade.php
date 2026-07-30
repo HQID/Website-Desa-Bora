@@ -45,7 +45,8 @@
                             </div>
                             <div>
                                 <h4 class="font-bold text-gray-900">Email</h4>
-                                <p class="text-gray-600 mt-1">pemdes@desabora.id</p>
+                                <p class="text-gray-600 mt-1">operatorbora26@gmail.com
+</p>
                             </div>
                         </li>
                         <li class="flex items-start gap-4">
@@ -54,7 +55,7 @@
                             </div>
                             <div>
                                 <h4 class="font-bold text-gray-900">Telepon / WhatsApp</h4>
-                                <p class="text-gray-600 mt-1">+62 811-0000-0000</p>
+                                <p class="text-gray-600 mt-1">+62 822-9043-0812</p>
                             </div>
                         </li>
                     </ul>
@@ -81,7 +82,7 @@
                     <h2 class="text-2xl font-bold text-gray-900 mb-2">Kirim Pesan</h2>
                     <p class="text-gray-500 mb-8 text-sm">Punya pertanyaan atau masukan untuk desa? Kirimkan pesan Anda melalui formulir di bawah ini.</p>
                     
-                    <form action="#" method="POST" class="space-y-6">
+                    <form id="contactForm" class="space-y-6">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                             <div>
                                 <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap</label>
@@ -102,10 +103,10 @@
                             <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">Subjek / Perihal</label>
                             <select id="subject" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:ring-2 focus:ring-primary focus:border-transparent transition outline-none text-gray-700">
                                 <option value="">Pilih Subjek...</option>
-                                <option value="pelayanan">Pelayanan Publik</option>
-                                <option value="pengaduan">Pengaduan Masyarakat</option>
-                                <option value="informasi">Permintaan Informasi</option>
-                                <option value="lainnya">Lainnya</option>
+                                <option value="Pelayanan Publik">Pelayanan Publik</option>
+                                <option value="Pengaduan Masyarakat">Pengaduan Masyarakat</option>
+                                <option value="Permintaan Informasi">Permintaan Informasi</option>
+                                <option value="Lainnya">Lainnya</option>
                             </select>
                         </div>
                         
@@ -115,7 +116,7 @@
                         </div>
                         
                         <button type="submit" class="w-full bg-primary hover:bg-primary-dark text-white font-bold py-4 px-8 rounded-xl shadow-md transition transform hover:-translate-y-0.5">
-                            Kirim Pesan
+                            Kirim via WhatsApp
                         </button>
                     </form>
                 </div>
@@ -124,5 +125,34 @@
         </div>
     </div>
 </section>
+
+<script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone').value;
+        const email = document.getElementById('email').value;
+        const subject = document.getElementById('subject').value;
+        const message = document.getElementById('message').value;
+        
+        if (!name || !subject || !message) {
+            alert('Mohon lengkapi Nama, Subjek, dan Pesan terlebih dahulu.');
+            return;
+        }
+        
+        const targetNumber = '6282290430812';
+        
+        let waText = `Halo Admin Desa Bora, saya ${name}.\n`;
+        if (phone) waText += `No. HP: ${phone}\n`;
+        if (email) waText += `Email: ${email}\n`;
+        waText += `\n*Subjek:* ${subject}\n\n*Pesan:*\n${message}`;
+        
+        const encodedText = encodeURIComponent(waText);
+        const waUrl = `https://wa.me/${targetNumber}?text=${encodedText}`;
+        
+        window.open(waUrl, '_blank');
+    });
+</script>
 
 @endsection

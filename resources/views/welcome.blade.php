@@ -173,9 +173,9 @@
                 <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 flex flex-col h-full group">
                     <div class="relative h-48 overflow-hidden bg-gray-100">
                         @if($post->featured_image)
-                            <img src="{{ Str::startsWith($post->featured_image, 'images/') ? asset($post->featured_image) : Storage::url($post->featured_image) }}" alt="{{ $post->title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <img src="{{ Str::startsWith($post->featured_image, 'images/') ? asset($post->featured_image) : Storage::url($post->featured_image) }}" alt="{{ $post->title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
                         @else
-                            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80" alt="Placeholder" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80" alt="Placeholder" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
                         @endif
                         <div class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full capitalize">{{ $post->category }}</div>
                     </div>
@@ -394,7 +394,7 @@
         <!-- Item 3 -->
         <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition duration-300 group">
             <div class="h-56 overflow-hidden relative">
-                <img src="{{ asset('images/posyandu-bora.webp') }}" alt="Kesehatan" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                <img src="{{ asset('images/berita/posyandu-bora.webp') }}" alt="Kesehatan" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                 <div class="absolute top-4 left-4 bg-white/90 backdrop-blur rounded-full px-3 py-1.5 text-xs font-bold text-gray-800 flex items-center gap-2 shadow-sm">
                     <span class="w-2 h-2 rounded-full bg-primary"></span> Fasilitas Kesehatan
                 </div>

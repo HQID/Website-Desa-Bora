@@ -100,6 +100,70 @@
 
         </div>
 
+        <!-- Indeks Desa Membangun (IDM) -->
+        <div class="mb-16 border-t border-gray-100 pt-16">
+            <div class="text-center mb-10">
+                <span class="inline-block py-1 px-3 rounded-full bg-indigo-100 text-indigo-700 font-bold text-sm tracking-wider uppercase mb-4">
+                    Status Desa 2020
+                </span>
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Indeks Desa Membangun (IDM)</h2>
+                <p class="text-gray-500 max-w-2xl mx-auto">Skoring ketahanan sosial, ekonomi, dan lingkungan Desa Bora berdasarkan standar kementerian.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Skor Total Card -->
+                <div class="bg-indigo-600 rounded-3xl p-8 text-white shadow-lg flex flex-col justify-center items-center text-center relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-5 rounded-full -mr-10 -mt-10"></div>
+                    <div class="absolute bottom-0 left-0 w-24 h-24 bg-white opacity-10 rounded-full -ml-8 -mb-8"></div>
+                    
+                    <h3 class="text-indigo-100 font-medium mb-2 uppercase tracking-widest text-sm">Status Desa</h3>
+                    <h4 class="text-4xl md:text-5xl font-bold mb-6">Maju</h4>
+                    
+                    <div class="w-full h-px bg-indigo-500/50 mb-6"></div>
+                    
+                    <h3 class="text-indigo-100 font-medium mb-1 text-sm">Skor Indeks Desa</h3>
+                    <div class="text-5xl font-black tracking-tight">0,734</div>
+                </div>
+                
+                <!-- Rincian Indeks -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between text-sm font-bold text-gray-700 mb-1">
+                                <span>IKS (Ketahanan Sosial)</span>
+                                <span class="text-blue-600">0,9029</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-2">
+                                <div class="bg-blue-500 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-bold text-gray-700 mb-1">
+                                <span>IKE (Ketahanan Ekonomi)</span>
+                                <span class="text-pink-500">0,6333</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-2">
+                                <div class="bg-pink-500 h-2 rounded-full" style="width: 63%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-bold text-gray-700 mb-1">
+                                <span>IKL (Ketahanan Lingkungan)</span>
+                                <span class="text-emerald-500">0,6667</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-2">
+                                <div class="bg-emerald-500 h-2 rounded-full" style="width: 66%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative h-48 w-full flex flex-col items-center">
+                        <canvas id="idmChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Peta Sosial & Kesehatan -->
         <div class="mb-16">
             <div class="text-center mb-8 border-t border-gray-100 pt-10">
@@ -389,6 +453,28 @@
                 scales: {
                     x: { beginAtZero: true, grid: { borderDash: [4, 4] } },
                     y: { grid: { display: false } }
+                }
+            }
+        });
+
+        // 4. IDM Chart (Pie)
+        const ctxIdm = document.getElementById('idmChart').getContext('2d');
+        new Chart(ctxIdm, {
+            type: 'pie',
+            data: {
+                labels: ['IKS (34%)', 'IKE (33%)', 'IKL (33%)'],
+                datasets: [{
+                    data: [34, 33, 33],
+                    backgroundColor: ['#3b82f6', '#ec4899', '#10b981'],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'right' }
                 }
             }
         });

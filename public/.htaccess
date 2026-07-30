@@ -23,3 +23,36 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 </IfModule>
+
+# --- BEGIN OPTIMIZATION & CACHING ---
+
+<IfModule mod_deflate.c>
+    # Enable Gzip compression
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+    # Enable expirations
+    ExpiresActive On
+    
+    # Default directive
+    ExpiresDefault "access plus 1 month"
+    
+    # Favicon, images, video
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    
+    # CSS and JavaScript
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    
+    # Web fonts
+    ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# --- END OPTIMIZATION & CACHING ---

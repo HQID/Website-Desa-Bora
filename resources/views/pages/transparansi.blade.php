@@ -196,7 +196,7 @@
             @forelse($galleries as $gallery)
                 <div class="bg-gray-50 rounded-2xl overflow-hidden shadow-sm group border border-gray-100">
                     <div class="aspect-w-4 aspect-h-3 relative overflow-hidden bg-gray-200">
-                        <img src="{{ Storage::url($gallery->image_path) }}" alt="{{ $gallery->title }}" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500">
+                        <img src="{{ Storage::url($gallery->image_path) }}" alt="{{ $gallery->title }}" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
                             <div>
                                 <h3 class="text-white font-bold text-lg leading-tight mb-2 transform translate-y-4 group-hover:translate-y-0 transition duration-300">{{ $gallery->title }}</h3>
